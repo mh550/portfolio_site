@@ -42,6 +42,7 @@ const pages: [string, () => ReactElement][] = [
     ),
   ],
   ['/projects/agent-harness', () => caseStudy('agent-harness')],
+  ['/projects/n8n-home', () => caseStudy('n8n-home')],
   ['/projects/home-media-server', () => caseStudy('home-media-server')],
   ['/projects/hit-list', () => caseStudy('hit-list')],
   ['/projects/voice-concierge', () => caseStudy('voice-concierge')],

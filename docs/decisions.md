@@ -180,12 +180,14 @@ number (D105 next) and names what it supersedes.
 
 ## Voice concierge page (2026-10-19 spec § 7: VC4, VC5)
 
-- **D59** Project order (Michael, VC4 spec § VC4.1): 1 agent-harness, 2 voice-concierge, 3 ghl-jobtread-integration,
-  4 ringcentral-jobtread-integration, 5 home-media-server, then the rest in their old relative order: 6
-  linear-ai-workflow, 7 hit-list, 8 paint-estimator, 9 mirrored-google-calendars, 10 cherished. So
-  `getTopProjects(3)`, which feeds `/card`'s Selected work and the home page's Recent work, becomes agent-harness,
-  voice-concierge, ghl-jobtread-integration. Supersedes the v2 spec's D47 (voice-concierge at 5, top three
-  unchanged). (VC4-01 plan; VC4-02 builds.)
+- **D59** Project order (Michael, VC4 spec § VC4.1; updated in place 2026-11-30, Michael for N1): 1 agent-harness,
+  2 n8n-home, 3 ghl-jobtread-integration, 4 voice-concierge, 5 ringcentral-jobtread-integration, 6 home-media-server,
+  7 linear-ai-workflow, 8 hit-list, 9 paint-estimator, 10 mirrored-google-calendars, 11 cherished. So
+  `getTopProjects(3)`, which feeds `/card`'s Selected work and the home page's Recent work, is agent-harness,
+  n8n-home, ghl-jobtread-integration: what an n8n reviewer should meet first.
+  (Updated in place 2026-11-30: n8n-home entered at 2 and everything from voice-concierge down moved one place; the
+  VC4 order was 1 agent-harness, 2 voice-concierge, 3 ghl-jobtread-integration, 4 ringcentral-jobtread-integration,
+  5 home-media-server, 6 linear-ai-workflow, 7 hit-list, 8 paint-estimator, 9 mirrored-google-calendars, 10 cherished.)
 - **D60** `/talk` is not on the Navbar; the Navbar's links are D89's six. (VC4-01 plan; VC4-02 built the first form.)
   (Updated in place 2026-10-25: Michael had put Talk on the Navbar, fifth of eight links (VC4 spec § VC4.2); D79 made it seven
   without Approach, and D89 took Talk off.)
@@ -532,6 +534,13 @@ VC5's plan: `docs/plans/2026-10-20-VC5-mic-limits-server-only.md`.
   resume's skills line), Tailwind CSS and Framer Motion (this site), Linux and Vercel. Question for Michael: would
   you rather a per-node source line ("Coursework", "This site", "Home server")? Reversible: one optional field on
   `SkillNode` and one `dd` clause. Supersedes P5-01's "From my roles".
+
+- **D105** *default* (N1, 2026-11-30): `/projects/n8n-home` is a full case study (method, six decisions, five lessons,
+  one code excerpt, one image) with no repo link and no `githubUrl` while `mh550/n8n-home` is private (brand.md: never
+  link a private repo); its one image is the B6-10 event-intake canvas (Michael's choice, 2026-11-30), used as the
+  card thumbnail and the one gallery item; the page never names the notification service, the box's hostname, the
+  tailnet, a port or a path under `/srv` (`case-study-n8n-home.test.ts`). Every number traces to
+  `docs/notes/evidence-n8n-home.md`. Supersedes nothing.
 
 ## Booth bundle (booth-D41 – booth-D58, 2026-10-20): removed
 

@@ -14,9 +14,12 @@ const isPortrait = (item: ProjectMedia) => isSized(item) && item.height! > item.
 export default function MediaGallery({ media }: { media?: ProjectMedia[] }) {
   if (!media || media.length === 0) return null;
   const allPortrait = media.every(isPortrait);
+  // One landscape screenshot spans the column (N1, D105): half a column would make a canvas unreadable.
+  const soloLandscape = media.length === 1 && isSized(media[0]) && !isPortrait(media[0]);
+  const columns = soloLandscape ? '' : allPortrait ? 'sm:grid-cols-3' : 'sm:grid-cols-2';
 
   return (
-    <div className={`grid grid-cols-1 gap-5 ${allPortrait ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
+    <div className={['grid grid-cols-1 gap-5', columns].filter(Boolean).join(' ')}>
       {media.map((item) => (
         <figure key={item.src} className="space-y-2">
           <div
@@ -31,7 +34,13 @@ export default function MediaGallery({ media }: { media?: ProjectMedia[] }) {
                 width={item.width}
                 height={item.height}
                 className="h-auto w-full"
-                sizes={allPortrait ? '(max-width: 640px) 100vw, 240px' : '(max-width: 640px) 100vw, 384px'}
+                sizes={
+                  soloLandscape
+                    ? '(max-width: 768px) 100vw, 768px'
+                    : allPortrait
+                      ? '(max-width: 640px) 100vw, 240px'
+                      : '(max-width: 640px) 100vw, 384px'
+                }
               />
             ) : (
               <Image

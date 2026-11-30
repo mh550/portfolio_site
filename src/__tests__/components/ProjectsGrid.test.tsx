@@ -30,13 +30,13 @@ describe('ProjectsGrid', () => {
     ]);
   });
 
-  it('filtering by Systems shows only the agent-harness, home-media-server and voice-concierge cards', async () => {
+  it('filtering by Systems shows only the agent-harness, n8n-home, home-media-server and voice-concierge cards', async () => {
     const user = userEvent.setup();
     render(<ProjectsGrid />);
     await user.click(screen.getByRole('button', { name: 'Systems' }));
     expect(screen.getByRole('button', { name: 'Systems' })).toHaveAttribute('aria-pressed', 'true');
     for (const p of projects) {
-      if (['agent-harness', 'home-media-server', 'voice-concierge'].includes(p.slug))
+      if (['agent-harness', 'n8n-home', 'home-media-server', 'voice-concierge'].includes(p.slug))
         expect(screen.getByText(p.title)).toBeInTheDocument();
       else expect(screen.queryByText(p.title)).not.toBeInTheDocument();
     }

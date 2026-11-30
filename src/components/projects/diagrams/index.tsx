@@ -523,6 +523,40 @@ function VoiceConciergeDiagram() {
 /* Public component                                                    */
 /* ------------------------------------------------------------------ */
 
+/* ------------------------------------------------------------------ */
+/* n8n-home — one event: acknowledged first, then told, with a fallback   */
+/* ------------------------------------------------------------------ */
+
+function N8nHomeDiagram() {
+  return (
+    <div className="flex flex-col gap-4 md:flex-row md:items-start">
+      <Panel title="From the harness" tone="muted">
+        <Node>Harness event <Sub>park · needs me · blocked · debrief</Sub></Node>
+        <Arrow label="POST to the intake · 5 s timeout" />
+        <Node>Fallback <Sub>no 200 back → the harness sends its own alert</Sub></Node>
+      </Panel>
+
+      <Panel title="n8n · home server" tone="accent">
+        <Node accent>Intake <Sub>validate · store · 200 before any model call</Sub></Node>
+        <Arrow label="route by kind" />
+        <Node>Desk report <Sub>one model call for the words, code for every number</Sub></Node>
+        <Node>Phone card <Sub>2–4 options, one recommended</Sub></Node>
+        <Arrow label="one tap" />
+        <Node>Request file <Sub>the one harness folder n8n writes</Sub></Node>
+        <Arrow />
+        <Node>harness answer · continue <Sub>a path unit on the host runs it</Sub></Node>
+      </Panel>
+
+      <Panel title="Around it" tone="muted">
+        <Node>Memory <Sub>three JSONL files</Sub></Node>
+        <Node>Error workflow <Sub>any failure → the plain alert</Sub></Node>
+        <Node>Test rig <Sub>throwaway container, fake Claude and notifications</Sub></Node>
+        <Node>Deploy <Sub>dry run · lock · post-check · rollback</Sub></Node>
+      </Panel>
+    </div>
+  );
+}
+
 const DIAGRAMS: Record<DiagramKey, () => React.ReactElement> = {
   'ghl-jobtread': GhlJobtreadDiagram,
   'linear-flow': LinearFlowDiagram,
@@ -535,6 +569,7 @@ const DIAGRAMS: Record<DiagramKey, () => React.ReactElement> = {
   'hit-list': HitListDiagram,
   'form-simplification': FormSimplificationDiagram,
   'voice-concierge': VoiceConciergeDiagram,
+  'n8n-home': N8nHomeDiagram,
 };
 
 const CAPTIONS: Record<DiagramKey, string> = {
@@ -553,6 +588,8 @@ const CAPTIONS: Record<DiagramKey, string> = {
     'Specified on Oct 16 after using the app, not yet built: a spot is a place with photos, and everything else is optional.',
   'voice-concierge':
     'As designed, memory lives on my home box, outside the call: LiveKit carries the audio and text, and the worker reads and writes one thread per visitor.',
+  'n8n-home':
+    'One event: stored and acknowledged first, then told to me as a report or a card, with the old alert as the fallback at every step.',
 };
 
 // What each diagram shows, for screen readers: role="img" hides the diagram's fragmented node text (D17).
@@ -580,6 +617,8 @@ const LABELS: Record<DiagramKey, string> = {
     'Before: a spot form of 20+ fields in five sections, Feature, In-Run, Landing, Details and Status, with star ratings, setup options for gear and a draft or complete status. After, as specified on Oct 16 and not yet built: seven fields on one short screen, name, location, photos, feature types, skate stopped, natural speed and notes, and only the location is needed. Natural speed is a five-step scale, None, Little, Some, Enough, Too much, shown here with Enough selected: rolls in with speed for most tricks.',
   'voice-concierge':
     "The visitor's browser loads the /talk page, which sends a browser visitor id to this site's token route, and the route signs a room token. The page connects to a LiveKit Cloud room with it, and audio and text stream both ways between the page and the room. The room dispatches the agent worker on my home box; the worker connects out to LiveKit, streams audio and text with the room, and keeps each visitor's facts and journal in a SQLite thread store, one thread per visitor.",
+  'n8n-home':
+    'The harness posts a routed event with a five-second timeout. The intake validates and stores it and answers 200 before any model call, then routes it by kind: a debrief becomes a desk report, and a park, needs-me or blocked event becomes a phone card with two to four options. One tap writes a request file into the one harness folder n8n may write, and a path unit on the host runs the harness command. Around it: a memory of three JSONL files, an error workflow that sends the plain alert on any failure, a test rig in a throwaway container with fake Claude and notification servers, and a deploy script with a dry run, a lock, a post-check and a rollback. Without a 200, the harness sends its own alert.',
 };
 
 export default function ProjectDiagram({ diagram }: { diagram: DiagramKey }) {

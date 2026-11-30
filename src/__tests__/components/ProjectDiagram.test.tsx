@@ -14,6 +14,7 @@ const KEYS: DiagramKey[] = [
   'hit-list',
   'form-simplification',
   'voice-concierge',
+  'n8n-home',
 ];
 
 describe('ProjectDiagram accessibility (D17)', () => {
@@ -36,6 +37,21 @@ describe('ProjectDiagram accessibility (D17)', () => {
       return label;
     });
     expect(new Set(labels).size).toBe(KEYS.length);
+  });
+});
+
+describe('n8n-home architecture diagram (N1)', () => {
+  it.each(['harness', 'intake', '200', 'report', 'card', 'request', 'memory', 'error', 'rig', 'deploy', 'fallback'])(
+    'names %s',
+    (word) => {
+      const { getByRole } = render(<ProjectDiagram diagram="n8n-home" />);
+      expect(getByRole('img').textContent!.toLowerCase()).toContain(word);
+    },
+  );
+
+  it('stacks its panels at 390 and top-aligns them side by side from md', () => {
+    const { getByRole } = render(<ProjectDiagram diagram="n8n-home" />);
+    expect(getByRole('img').firstElementChild!).toHaveClass('flex-col', 'md:flex-row', 'md:items-start');
   });
 });
 
