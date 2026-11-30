@@ -177,18 +177,18 @@ merge_one() {
     },
     caseStudy: {
       role: 'Designer and operator',
-      timeframe: 'Sep – Oct 2026',
+      timeframe: 'Sep – Nov 2026',
       method: {
         diagnose:
           'Every single-session approach hit one of three walls: the context limit, the usage limit, or the permission classifier. One night three loops shared one plan and every repo went silent from 00:12 to 07:19; a long thread ran out of context; the classifier blocked merges.',
         decide:
           'I gave each feature a fresh session and put all state on disk: a feature list, a progress log and git. Agents do the judgment; a deterministic bash driver does the bookkeeping.',
         build:
-          'Harness v1 was a ~60-line script inside one project. v2 became its own repo: a worktree per run, repair and continue, an independent verify per milestone, steering from my phone. v3 merged verified milestones itself, waited out usage limits and queued runs.',
+          'Harness v1 was a ~60-line script inside one project. v2 became its own repo: a worktree per run, repair and continue, an independent verify per milestone, steering from my phone. v3 merged verified milestones itself, waited out usage limits and queued runs. Since then it has built its own next versions: lanes that run milestones side by side, a suite with a fast tier, a memory curator whose rule changes arrive as PRs, and events to the n8n reporter.',
         verify:
-          'A red suite un-passes a feature. Each finished milestone gets an independent verify session that re-runs every step and writes one evidence row per step. Nothing merges unless the tree that lands on main is byte-for-byte the tree that was verified.',
+          'A red suite un-passes a feature. Each finished milestone gets an independent verify session that re-runs every step and writes one evidence row per step. Nothing merges unless the tree that lands on main is the tree that was verified, outside the paths the suite never reads.',
         simplify:
-          'I went from three parallel loops to one serial queue under one usage limit for the whole machine, and from a human tap on every merge to a gated merge. A PR-only mode stays for projects where I still merge, like this site.',
+          'I went from three parallel loops to one queue under one usage limit for the whole machine, and from a human tap on every merge to a gated merge. Parallel work came back later as lanes, one per milestone, once the measurements said the suite was the bottleneck and the limit was not. A PR-only mode stays for projects where I still merge, like this site.',
       },
       decisions: [
         {
@@ -238,7 +238,7 @@ merge_one() {
           chose: 'one PR per verified milestone, opened and merged by the driver in milestone order,',
           over: 'a human tap on every merge',
           because:
-            'mornings shouldn\'t be a merge queue, and the tree that lands on main is byte-for-byte a tree that was verified, after its own review, an independent verify and a green suite.',
+            'mornings shouldn\'t be a merge queue, and the tree that lands on main is the tree that was verified, outside the paths the suite never reads, after its own review, an independent verify and a green suite.',
           cost: 'Human review moved from every merge to policy and permissions; a PR-only setting restores the tap, and this site\'s run uses it.',
         },
       ],
@@ -282,8 +282,22 @@ merge_one() {
           when: 'Oct 17',
           label: 'Harness v3',
           what: 'Merges verified milestones itself, waits out usage limits for the whole machine, queues runs, and writes a retro and a ledger entry per run.',
-          why: 'The current version. The run that built this site update is a v3 run.',
-          short: 'Current: it built this update',
+          why: 'The run that built the first update to this site was a v3 run. From here on the harness built its own next versions.',
+          short: 'It built this site update',
+        },
+        {
+          when: 'Oct 19 – 30',
+          label: 'v3.1 + lanes',
+          what: 'v3.1 added milestone dependencies, parking and honest end reasons. Then lanes: the run record on its own branch, each milestone on a lane branch in its own worktree, verified and merged on its own; main merged into a verified tree is re-verified, and a conflict goes to a resolve session.',
+          why: 'Four measured runs showed usage limits were not the bottleneck: the serial driver and an 8-minute single-file suite were.',
+          short: 'Milestones in parallel lanes',
+        },
+        {
+          when: 'Nov 3 – 17',
+          label: 'Suite, memory, events',
+          what: 'The suite rebuilt around a fast tier and one resident helper; a memory curator that proposes project-rule changes as PRs and a reviewer that reads them first; retries through origin outages and fix rounds after a red verify; routed events to the n8n reporter, with the old push alert as the fallback.',
+          why: 'The current version. The suite had been 58 % of lane time and is 41 % now; the solo suite fell from 974 to 608 s. The first real event reached n8n on Nov 17.',
+          short: 'Current: suite, memory, events',
         },
       ],
       lessons: [
@@ -307,7 +321,11 @@ merge_one() {
         },
         {
           broke: 'One feature waiting on a human stopped a whole run: 14 independent features never ran behind it.',
-          rule: 'Independent work has to be declared. The initializer can give a feature an after list so it doesn\'t wait on a blocked one, but by default a feature still waits on everything before it; blocking only on declared dependencies is the next proposed change.',
+          rule: 'Independent work has to be declared. Since v3.1 every feature carries an after list and a milestone merges once the milestones it depends on have; since lanes, independent milestones run side by side instead of waiting in one line.',
+        },
+        {
+          broke: 'Over four runs the sessions\' own suite runs were 58 % of lane time and the model 20 %. The usage limit I had built around was never the bottleneck; an 8-minute single-file suite was.',
+          rule: 'Measure before redesigning. The suite got a fast tier, a resident helper and one full run per session: the solo suite went from 974 to 608 s and its share of lane time from 58 % to 41 %.',
         },
       ],
       links: [
@@ -317,6 +335,7 @@ merge_one() {
           href: 'https://github.com/mh550/portfolio_site/pulls?q=is%3Apr+harness',
           kind: 'repo',
         },
+        { label: 'The n8n reporter its events go to', href: '/projects/n8n-home', kind: 'doc' },
       ],
       extraDiagrams: ['harness-evolution'],
       builtWith:

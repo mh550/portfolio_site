@@ -286,6 +286,8 @@ function AgentHarnessDiagram() {
         <Node>Push notifications <Sub>verified, needs me, merged</Sub></Node>
         <Node>Usage-limit marker <Sub>one for the machine; every run waits on it</Sub></Node>
         <Node>Queue + ledger <Sub>runs go one at a time; a retro per run</Sub></Node>
+        <Node>Memory curator <Sub>rule changes as PRs, read by a reviewer first</Sub></Node>
+        <Node>Events → n8n <Sub>park · needs me · blocked · debrief; no 200, the old alert</Sub></Node>
       </Panel>
     </div>
   );
@@ -305,7 +307,7 @@ function harnessIterations() {
 function HarnessEvolutionDiagram() {
   const iterations = harnessIterations();
   return (
-    <ol className="grid grid-cols-1 gap-3 md:grid-cols-6">
+    <ol className="grid grid-cols-1 gap-3 md:grid-cols-4">
       {iterations.map((it, i) => (
         <li key={`${it.when}-${it.label}`} className="flex flex-col gap-3">
           <Node accent={i === iterations.length - 1} className="flex-1 md:px-1.5">
@@ -580,7 +582,7 @@ const CAPTIONS: Record<DiagramKey, string> = {
   'calendar-sync': 'Idempotent, event-driven mirroring from a source calendar to an availability calendar.',
   'agent-harness':
     'One run: fresh sessions do the judgment, the driver does the bookkeeping, and nothing reaches main unverified.',
-  'harness-evolution': 'Six ways of driving agents, each changed by what broke in the one before.',
+  'harness-evolution': 'Eight stages of driving agents, each changed by what broke or what was measured in the one before.',
   'media-server':
     'Nothing is open to the internet, streams go straight from Navidrome to the phone, and only approved, verified downloads reach the library.',
   'hit-list': 'Spots, photos and the database live on the phone; only the map and the town names need a signal.',
@@ -605,8 +607,8 @@ const LABELS: Record<DiagramKey, string> = {
   'calendar-sync':
     'Events on a source Google Calendar pass through an idempotent, event-driven sync engine to a mirror calendar that blocks the same time as unavailable.',
   'agent-harness':
-    'The harness CLI starts a deterministic driver. The driver runs an initializer session that turns the spec into a feature list, then one fresh coding session per feature. Every feature passes a suite gate; every finished milestone gets an independent verify session; a verified milestone is tagged and opened as a PR into main, and merges only if the merged tree is the verified tree. Around the run: an INBOX file for steering from a phone, push notifications, one usage-limit marker for the whole machine, and a queue with a ledger.',
-  'harness-evolution': `Six stages, each changed by what broke in the one before. ${harnessIterations()
+    'The harness CLI starts a deterministic driver. The driver runs an initializer session that turns the spec into a feature list, then one fresh coding session per feature. Every feature passes a suite gate; every finished milestone gets an independent verify session; a verified milestone is tagged and opened as a PR into main, and merges only if the merged tree is the verified tree. Around the run: an INBOX file for steering from a phone, push notifications, one usage-limit marker for the whole machine, a queue with a ledger, a memory curator whose rule changes arrive as PRs that a reviewer reads first, and routed events to the n8n reporter, with the old push alert as the fallback.',
+  'harness-evolution': `Eight stages, each changed by what broke or what was measured in the one before. ${harnessIterations()
     .map((it) => `${it.when}, ${it.label}. ${it.short}.`)
     .join(' ')}`,
   'media-server':
