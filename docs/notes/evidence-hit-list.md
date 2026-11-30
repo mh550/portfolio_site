@@ -39,7 +39,7 @@ from the spec: mobile-first, capture fast and add details later, offline-first, 
   Natural speed became a labelled 5-step scale "None · Little · Some · Enough · Too much" instead of stars (D21).
   Gear removed entirely (D22): filtering by "what I own" was backwards; "needs extra speed" is what gear really
   encoded. Removed fields archived in a `legacy_json` column, not deleted (D26). The spec lists explicit anti-goals.
-  (The simplification is specified, not yet built.)
+  (Specified Oct 16; built Oct 21 by a harness run, see § Status update below.)
 
 ## Timeline
 
@@ -78,9 +78,36 @@ from the spec: mobile-first, capture fast and add details later, offline-first, 
   5-step speed scale as a small styled component) and add phone screenshots / a 15 s screen recording to
   `docs/asset-checklist.md`.
 
+
+## Status update (2026-11-30, N3; the hit_list checkout at `e7…`, pulled 2026-11-10)
+
+The page said "specified, not yet built" since M6 (2026-10-18). Read-only sources in `/home/mh550/projects/hit_list/`:
+
+- **The simplification was built on Oct 21** by an overnight harness run: `.harness/runs/hit_list-2026-10-20/harness-log.md`,
+  last lines: "2026-10-21 14:39 · M8 merged into main · https://github.com/mh550/hit-list/pull/8", "every feature
+  passes", "run ended (done): **39/39 passing** · 54 sessions (54 real) · 39 features passed · $78.65 · **3.9 h**".
+  `README.md` lines 8-12 (Status, 2026-10-22): the model step (M1), the one-screen edit (M2), the detail screen (M3),
+  the photo viewer (M4), the three-filter list (M5), the review screens (M6) and the import radius (M7) "are done".
+  `docs/decisions.md` line 33: "Simplification (2026-10-16): D17–D32"; `src/__tests__/speed-scale.test.tsx` exists.
+- **Accounts and sharing were built on Oct 23** by a second run: `.harness/runs/hit_list-2026-10-22-sharing/harness-log.md`,
+  last lines: "2026-10-23 13:02 · S10 proposed for merging · …/pull/18", "run ended (done): **76/76 passing** · 87
+  sessions (87 real) · 76 features passed · $332.02 · 17.4 h". `README.md` lines 12-16: "Accounts and sharing (S1–S10
+  …) are built and tested against the local Supabase stack only; nothing is deployed." "In short: hit lists, area
+  lists, optional accounts (email code), backup and sync, friends and Inbox, Send, Share and links."
+  `docs/decisions.md` line 49 (D27, updated 2026-10-25): "sharing was then designed and built by the 2026-10-22 run:
+  hit lists, area lists, Send and Share hold as D33–D96".
+- Numbers on the page from this update: **39 features**, **3.9 hours**, **Oct 21**, **76 features**, **Oct 23**,
+  "nothing is deployed", "a local Supabase stack" (the README's words). Not on the page: the dollar figures and session
+  counts above; the current test count (not stated in any document).
+- Still true and left alone: the three metrics (374 tests on Oct 15, 20+ → 7 fields, SDK 54 → 57); no screenshots
+  exist on the site yet (the asset checklist still applies).
+
 ## Corrections
 
-- 2026-10-18 (M6-01): "Silent data loss in Edit … caught in review" (What broke) is not how HitList's log tells it.
+- 2026-11-30 (N3): "specified, not yet built" (the second metric's label, the Simplify step, D21 and D22's cost lines,
+  iteration 6, the form-simplification diagram's caption and label) was true on 2026-10-18 and stale from
+  2026-10-21. Replaced with "built Oct 21" and a seventh iteration row (above).
+nt data loss in Edit … caught in review" (What broke) is not how HitList's log tells it.
   The skate-stop wipe was found while planning the skate-stops item, and a failing test reproduced it; the dimension
   rounding and `NaN` were found while checking the other fields in that same item (`OVERNIGHT.md` line 331, the
   checklist at lines 253–255). Review then confirmed the fix (line 329). The page says "a failing test reproduces

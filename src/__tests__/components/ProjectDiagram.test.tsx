@@ -259,12 +259,14 @@ describe('form-simplification diagram (M6-03)', () => {
     expect(grid).toHaveClass('md:items-start');
   });
 
-  it('says in its label and caption that the simplification is specified, not yet built', () => {
+  it('says in its label and caption that the simplification was specified Oct 16 and built Oct 21 (N3)', () => {
     const { container, getByRole } = render(<ProjectDiagram diagram="form-simplification" />);
     const label = getByRole('img').getAttribute('aria-label')!;
-    expect(label).toContain('not yet built');
+    expect(label).toContain('built on Oct 21');
+    expect(label).not.toContain('not yet built');
     expect(label).toContain('None, Little, Some, Enough, Too much');
-    expect(container.querySelector('figcaption')!.textContent).toContain('not yet built');
+    expect(container.querySelector('figcaption')!.textContent).toContain('built on Oct 21');
+    expect(container.querySelector('figcaption')!.textContent).not.toContain('not yet built');
   });
 });
 

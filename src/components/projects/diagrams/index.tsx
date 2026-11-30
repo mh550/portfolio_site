@@ -587,7 +587,7 @@ const CAPTIONS: Record<DiagramKey, string> = {
     'Nothing is open to the internet, streams go straight from Navidrome to the phone, and only approved, verified downloads reach the library.',
   'hit-list': 'Spots, photos and the database live on the phone; only the map and the town names need a signal.',
   'form-simplification':
-    'Specified on Oct 16 after using the app, not yet built: a spot is a place with photos, and everything else is optional.',
+    'Specified on Oct 16 after using the app and built on Oct 21: a spot is a place with photos, and everything else is optional.',
   'voice-concierge':
     'As designed, memory lives on my home box, outside the call: LiveKit carries the audio and text, and the worker reads and writes one thread per visitor.',
   'n8n-home':
@@ -616,7 +616,7 @@ const LABELS: Record<DiagramKey, string> = {
   'hit-list':
     "On my iPhone, in Expo Go, the screens are Spots, with a list and a map, Quick Add from the camera, batch Import from the photo library, and each spot's detail and edit screens. The screens read zustand stores for spots, media, settings and location, and a save writes the offline-first SQLite database first, then the store. The database has versioned migrations, and photos are copied into the app's own storage, never written to the camera roll; the database keeps their relative paths. Only two things need a signal: Apple Maps, and Apple's geocoder, which gives untitled spots a town name, backfilling older ones at most 10 per launch. Capture comes first: take or pick the photos, review, save as a draft; the details can wait.",
   'form-simplification':
-    'Before: a spot form of 20+ fields in five sections, Feature, In-Run, Landing, Details and Status, with star ratings, setup options for gear and a draft or complete status. After, as specified on Oct 16 and not yet built: seven fields on one short screen, name, location, photos, feature types, skate stopped, natural speed and notes, and only the location is needed. Natural speed is a five-step scale, None, Little, Some, Enough, Too much, shown here with Enough selected: rolls in with speed for most tricks.',
+    'Before: a spot form of 20+ fields in five sections, Feature, In-Run, Landing, Details and Status, with star ratings, setup options for gear and a draft or complete status. After, as specified on Oct 16 and built on Oct 21: seven fields on one short screen, name, location, photos, feature types, skate stopped, natural speed and notes, and only the location is needed. Natural speed is a five-step scale, None, Little, Some, Enough, Too much, shown here with Enough selected: rolls in with speed for most tricks.',
   'voice-concierge':
     "The visitor's browser loads the /talk page, which sends a browser visitor id to this site's token route, and the route signs a room token. The page connects to a LiveKit Cloud room with it, and audio and text stream both ways between the page and the room. The room dispatches the agent worker on my home box; the worker connects out to LiveKit, streams audio and text with the room, and keeps each visitor's facts and journal in a SQLite thread store, one thread per visitor.",
   'n8n-home':
