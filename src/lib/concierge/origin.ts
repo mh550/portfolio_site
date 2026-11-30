@@ -2,9 +2,9 @@
 // D64). It stops other websites spending through their visitors' browsers and turns a bare curl away; a shell can
 // still forge the header, so it is not auth: the room limits and the provider caps bound cost.
 
-// The production custom domain: michael-herron.vercel.app (profile.siteUrl) redirects here with a 308, so the page's
-// fetch carries this Origin in production.
-const CUSTOM_ORIGINS = new Set(['https://mherron.dev', 'https://www.mherron.dev']);
+// The production custom domain (profile.siteUrl since 2026-11-30, D4), and the old production host, which
+// 308-redirects here: kept so the allowlist is the same set it was when siteUrl still named it (D74).
+const CUSTOM_ORIGINS = new Set(['https://mherron.dev', 'https://www.mherron.dev', 'https://michael-herron.vercel.app']);
 const DEV_HOSTS = new Set(['localhost', '127.0.0.1']);
 
 // This deployment's own Vercel hosts (VERCEL_URL, VERCEL_BRANCH_URL; system env, no scheme), so a preview can talk

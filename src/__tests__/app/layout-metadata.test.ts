@@ -11,7 +11,7 @@ describe('root metadata', () => {
   });
 
   it('metadataBase is the site URL (D24)', () => {
-    expect(String(metadata.metadataBase)).toBe('https://michael-herron.vercel.app/');
+    expect(String(metadata.metadataBase)).toBe('https://mherron.dev/');
   });
 
   it('openGraph has the site name and the headshot', () => {

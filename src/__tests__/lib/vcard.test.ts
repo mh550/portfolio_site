@@ -9,7 +9,7 @@ const EXPECTED =
     'FN:Michael Herron',
     'TITLE:Agentic Systems Engineer',
     'EMAIL;TYPE=INTERNET:mherron734@gmail.com',
-    'URL:https://michael-herron.vercel.app',
+    'URL:https://mherron.dev',
     'X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/mherron734/',
     'ADR;TYPE=WORK:;;;Durham;NC;;USA',
     'END:VCARD',

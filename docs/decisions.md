@@ -17,8 +17,10 @@ number (D105 next) and names what it supersedes.
   (Updated in place 2026-10-25: was "Systems & Process Engineer"; D76 made it "Agentic Systems Engineer".)
 - **D2** One PR per verified milestone, Michael merges (Michael, 2026-10-18). Nothing deploys overnight.
 - **D3** Conference share = a `/card` page + a QR code to it (Michael, 2026-10-18). No print PDF, no wallpaper.
-- **D4** The QR encodes `https://michael-herron.vercel.app/card?src=qr`. The site URL lives once, in
-  `src/lib/data/profile.ts`.
+- **D4** The QR encodes `https://mherron.dev/card?src=qr`. The site URL lives once, in
+  `src/lib/data/profile.ts`. (Updated in place 2026-11-30, Michael: was `https://michael-herron.vercel.app`, which
+  now 308-redirects to mherron.dev, so QR codes printed before still land; the token route's allowlist keeps the
+  old host, D74.)
 - **D5** No phone number on the site or in the public vCard. Email is `mherron734@gmail.com`.
 - **D6** `/card` and `/card/qr` render without the Navbar and Footer; `SiteChrome` decides by pathname (D15).
   (Updated in place 2026-10-25: was "extend `ConditionalFooter`"; D15 folded it into `SiteChrome`.)

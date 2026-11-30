@@ -13,7 +13,7 @@ describe('profile data', () => {
       email: 'mherron734@gmail.com',
       linkedin: 'https://www.linkedin.com/in/mherron734/',
       github: 'https://github.com/mh550',
-      siteUrl: 'https://michael-herron.vercel.app',
+      siteUrl: 'https://mherron.dev',
       headshot: '/photos/headshot.png',
       conferenceNote: '',
     };
@@ -33,7 +33,7 @@ describe('profile data', () => {
     ['email', 'mherron734@gmail.com'],
     ['linkedin', 'https://www.linkedin.com/in/mherron734/'],
     ['github', 'https://github.com/mh550'],
-    ['siteUrl', 'https://michael-herron.vercel.app'],
+    ['siteUrl', 'https://mherron.dev'],
     ['headshot', '/photos/headshot.png'],
     ['conferenceNote', ''],
   ] as const)('%s is %p', (key, value) => {
