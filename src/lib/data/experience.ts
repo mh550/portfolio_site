@@ -70,7 +70,7 @@ export const resumeProjects: ResumeProject[] = [
     name: 'Self-Hosted Music Server & DJ Pipeline',
     href: '/projects/home-media-server',
     repo: 'https://github.com/mh550/dj-crate-streaming',
-    period: 'November 2025 - present',
+    period: 'September 2026 - present',
     bullets: [
       'Self-hosted streaming + DJ ‘crate’ preparation pipeline using Docker Compose behind Tailscale: flagging a playlist as a crate enqueues its missing tracks; a worker container downloads, verifies, and files them.',
       'Song/version/copy identity model dedupes only decode-identical audio; downloads verified by ffmpeg decode analysis and acoustic fingerprint; 1,500+ offline tests on fakes built from captured live responses.',

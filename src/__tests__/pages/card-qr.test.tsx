@@ -7,7 +7,7 @@ describe('CardQrPage', () => {
     render(<CardQrPage />);
     const img = screen.getByRole('img');
     expect(img).toHaveAttribute('src', '/card/qr.svg');
-    expect(img).toHaveAttribute('alt', 'QR code linking to michael-herron.vercel.app/card');
+    expect(img).toHaveAttribute('alt', 'QR code linking to mherron.dev/card');
     expect(img).toHaveStyle({ width: 'min(80vw, 420px)' });
   });
 

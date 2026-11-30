@@ -69,7 +69,7 @@ describe('experience.ts follows the resume v4 text (P2-01)', () => {
         name: 'Self-Hosted Music Server & DJ Pipeline',
         href: '/projects/home-media-server',
         repo: 'https://github.com/mh550/dj-crate-streaming',
-        period: 'November 2025 - present',
+        period: 'September 2026 - present',
       },
     ]);
     for (const p of resumeProjects) {
