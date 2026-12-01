@@ -177,18 +177,18 @@ merge_one() {
     },
     caseStudy: {
       role: 'Designer and operator',
-      timeframe: 'Sep – Oct 2026',
+      timeframe: 'Sep – Nov 2026',
       method: {
         diagnose:
           'Every single-session approach hit one of three walls: the context limit, the usage limit, or the permission classifier. One night three loops shared one plan and every repo went silent from 00:12 to 07:19; a long thread ran out of context; the classifier blocked merges.',
         decide:
           'I gave each feature a fresh session and put all state on disk: a feature list, a progress log and git. Agents do the judgment; a deterministic bash driver does the bookkeeping.',
         build:
-          'Harness v1 was a ~60-line script inside one project. v2 became its own repo: a worktree per run, repair and continue, an independent verify per milestone, steering from my phone. v3 merged verified milestones itself, waited out usage limits and queued runs.',
+          'Harness v1 was a ~60-line script inside one project. v2 became its own repo: a worktree per run, repair and continue, an independent verify per milestone, steering from my phone. v3 merged verified milestones itself, waited out usage limits and queued runs. Since then it has built its own next versions: lanes that run milestones side by side, a suite with a fast tier, a memory curator whose rule changes arrive as PRs, and events to the n8n reporter.',
         verify:
-          'A red suite un-passes a feature. Each finished milestone gets an independent verify session that re-runs every step and writes one evidence row per step. Nothing merges unless the tree that lands on main is byte-for-byte the tree that was verified.',
+          'A red suite un-passes a feature. Each finished milestone gets an independent verify session that re-runs every step and writes one evidence row per step. Nothing merges unless the tree that lands on main is the tree that was verified, outside the paths the suite never reads.',
         simplify:
-          'I went from three parallel loops to one serial queue under one usage limit for the whole machine, and from a human tap on every merge to a gated merge. A PR-only mode stays for projects where I still merge, like this site.',
+          'I went from three parallel loops to one queue under one usage limit for the whole machine, and from a human tap on every merge to a gated merge. Parallel work came back later as lanes, one per milestone, once the measurements said the suite was the bottleneck and the limit was not. A PR-only mode stays for projects where I still merge, like this site.',
       },
       decisions: [
         {
@@ -238,7 +238,7 @@ merge_one() {
           chose: 'one PR per verified milestone, opened and merged by the driver in milestone order,',
           over: 'a human tap on every merge',
           because:
-            'mornings shouldn\'t be a merge queue, and the tree that lands on main is byte-for-byte a tree that was verified, after its own review, an independent verify and a green suite.',
+            'mornings shouldn\'t be a merge queue, and the tree that lands on main is the tree that was verified, outside the paths the suite never reads, after its own review, an independent verify and a green suite.',
           cost: 'Human review moved from every merge to policy and permissions; a PR-only setting restores the tap, and this site\'s run uses it.',
         },
       ],
@@ -282,8 +282,22 @@ merge_one() {
           when: 'Oct 17',
           label: 'Harness v3',
           what: 'Merges verified milestones itself, waits out usage limits for the whole machine, queues runs, and writes a retro and a ledger entry per run.',
-          why: 'The current version. The run that built this site update is a v3 run.',
-          short: 'Current: it built this update',
+          why: 'The run that built the first update to this site was a v3 run. From here on the harness built its own next versions.',
+          short: 'It built this site update',
+        },
+        {
+          when: 'Oct 19 – 30',
+          label: 'v3.1 + lanes',
+          what: 'v3.1 added milestone dependencies, parking and honest end reasons. Then lanes: the run record on its own branch, each milestone on a lane branch in its own worktree, verified and merged on its own; main merged into a verified tree is re-verified, and a conflict goes to a resolve session.',
+          why: 'Four measured runs showed usage limits were not the bottleneck: the serial driver and an 8-minute single-file suite were.',
+          short: 'Milestones in parallel lanes',
+        },
+        {
+          when: 'Nov 3 – 17',
+          label: 'Suite, memory, events',
+          what: 'The suite rebuilt around a fast tier and one resident helper; a memory curator that proposes project-rule changes as PRs and a reviewer that reads them first; retries through origin outages and fix rounds after a red verify; routed events to the n8n reporter, with the old push alert as the fallback.',
+          why: 'The current version. The suite had been 58 % of lane time and is 41 % now; the solo suite fell from 974 to 608 s. The first real event reached n8n on Nov 17.',
+          short: 'Current: suite, memory, events',
         },
       ],
       lessons: [
@@ -307,7 +321,11 @@ merge_one() {
         },
         {
           broke: 'One feature waiting on a human stopped a whole run: 14 independent features never ran behind it.',
-          rule: 'Independent work has to be declared. The initializer can give a feature an after list so it doesn\'t wait on a blocked one, but by default a feature still waits on everything before it; blocking only on declared dependencies is the next proposed change.',
+          rule: 'Independent work has to be declared. Since v3.1 every feature carries an after list and a milestone merges once the milestones it depends on have; since lanes, independent milestones run side by side instead of waiting in one line.',
+        },
+        {
+          broke: 'Over four runs the sessions\' own suite runs were 58 % of lane time and the model 20 %. The usage limit I had built around was never the bottleneck; an 8-minute single-file suite was.',
+          rule: 'Measure before redesigning. The suite got a fast tier, a resident helper and one full run per session: the solo suite went from 974 to 608 s and its share of lane time from 58 % to 41 %.',
         },
       ],
       links: [
@@ -317,6 +335,7 @@ merge_one() {
           href: 'https://github.com/mh550/portfolio_site/pulls?q=is%3Apr+harness',
           kind: 'repo',
         },
+        { label: 'The n8n reporter its events go to', href: '/projects/n8n-home', kind: 'doc' },
       ],
       extraDiagrams: ['harness-evolution'],
       builtWith:
@@ -799,7 +818,7 @@ async function findOrCreateContact(ghlContact, jobtread) {
     order: 8,
     metrics: [
       { value: '374', label: 'tests in 37 suites, and the phone still found a crash' },
-      { value: '20+ → 7', label: 'fields on a spot, specified Oct 16 after using it, not yet built' },
+      { value: '20+ → 7', label: 'fields on a spot, specified Oct 16 after using it, built Oct 21' },
       { value: 'SDK 54 → 57', label: 'Expo upgrade in three one-version hops, each one green' },
     ],
     detail: {
@@ -810,7 +829,7 @@ async function findOrCreateContact(ghlContact, jobtread) {
       challenges:
         'A green test suite hid a crash, a foreign-key difference and layout bugs that only the phone, or the framework\'s source, could show.',
       outcome:
-        'When the second session wrapped up on the evening of Oct 15, the app worked end to end in tests and bundled for iOS: Quick Add, batch import grouped by place, the list and the Apple Maps view, search and sort, all offline-first. The suite stood at 374 tests in 37 suites with CI green, expo-doctor at 21/21 and a 4.1 MB iOS bundle. Then, on my iPhone in Expo Go, importing several photos crashed. Once that was fixed I used it, and on Oct 16 my feedback became a spec for the cut to seven fields. As of Oct 18 that simplification is specified, not yet built. The app still loads in Expo Go from my desktop; a TestFlight build comes later.',
+        'When the second session wrapped up on the evening of Oct 15, the app worked end to end in tests and bundled for iOS: Quick Add, batch import grouped by place, the list and the Apple Maps view, search and sort, all offline-first. The suite stood at 374 tests in 37 suites with CI green, expo-doctor at 21/21 and a 4.1 MB iOS bundle. Then, on my iPhone in Expo Go, importing several photos crashed. Once that was fixed I used it, and on Oct 16 my feedback became a spec for the cut to seven fields. On Oct 21 a harness run built that simplification, 39 features, and on Oct 23 a second run added accounts and sharing, 76 features, tested against a local stack only; nothing is deployed. The app still loads in Expo Go from my desktop; a TestFlight build comes later.',
       architectureDiagram: 'hit-list',
     },
     caseStudy: {
@@ -826,7 +845,7 @@ async function findOrCreateContact(ghlContact, jobtread) {
         verify:
           'Every feature and fix started as a failing test, and from M3 on the database code ran against real SQLite, not mocks. Every milestone got an independent review, and every one that touched a screen ended with a table of what the screen would show, row by row. Then I used it on my iPhone, which found what 374 tests could not.',
         simplify:
-          'After using it, I wrote a spec that cuts a 20+ field form in five sections to seven fields: name, location, photos, feature types, skate stopped, natural speed and notes. In it, stars become a five-step speed scale, gear and drafts go, and the old details are archived, not deleted. This is specified, not yet built.',
+          'After using it, I wrote a spec that cuts a 20+ field form in five sections to seven fields: name, location, photos, feature types, skate stopped, natural speed and notes. In it, stars become a five-step speed scale, gear and drafts go, and the old details are archived, not deleted. A harness run built it from that spec on Oct 21, 39 features; a second run added accounts and sharing on Oct 23.',
       },
       decisions: [
         {
@@ -869,7 +888,7 @@ async function findOrCreateContact(ghlContact, jobtread) {
           chose: 'a labelled five-step scale (None · Little · Some · Enough · Too much)',
           over: 'a row of five stars',
           because: 'stars read as "how good", and five identical stars say nothing about what is being measured.',
-          cost: 'Specified, not yet built. Old star ratings move down one step to fit the 0–4 scale.',
+          cost: 'Built Oct 21. Old star ratings moved down one step to fit the 0–4 scale.',
         },
         {
           id: 'D22',
@@ -878,7 +897,7 @@ async function findOrCreateContact(ghlContact, jobtread) {
           over: 'a "gear I have" filter',
           because:
             'filtering by what I own was the wrong way round, a spot that takes either of two setups makes any gear list ambiguous, and what gear really meant was "needs extra speed", which the speed scale already says.',
-          cost: 'Specified, not yet built. Old setup options are archived, not deleted.',
+          cost: 'Built Oct 21. Old setup options are archived, not deleted.',
         },
       ],
       iterations: [
@@ -916,7 +935,13 @@ async function findOrCreateContact(ghlContact, jobtread) {
           when: 'Oct 16',
           label: 'Simplification spec',
           what: 'After using it, my feedback became a spec: from 20+ fields to seven, a five-step speed scale instead of stars, no drafts and no gear, with the old details archived, not deleted.',
-          why: 'It is specified, not yet built: the next agent run builds it from that spec.',
+          why: 'The spec became the next harness run\'s brief.',
+        },
+        {
+          when: 'Oct 21–23',
+          label: 'Built by the harness',
+          what: 'Two overnight harness runs. The first built the simplification from the spec: 39 features, all passing, in 3.9 hours. The second added optional accounts, backup and sync, friends, hit lists and sharing: 76 features, tested against a local Supabase stack.',
+          why: 'Built and green in tests; the account features run only against the local stack, so nothing is deployed yet.',
         },
       ],
       lessons: [

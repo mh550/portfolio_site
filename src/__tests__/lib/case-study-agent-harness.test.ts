@@ -42,17 +42,26 @@ describe('agent-harness entry', () => {
     expect(cs!.decisions.map((d) => d.id)).toEqual(['D-H1', 'D-H2', 'D-H4', 'D-H5', 'D-H11', 'D-H17']);
   });
 
-  it('has 6 iterations (D27), each dated Sep or Oct', () => {
-    expect(cs!.iterations).toHaveLength(6);
-    for (const it of cs!.iterations!) expect(it.when).toMatch(/^(Sep|Oct)/);
+  it('has 8 iterations (D27, then N2), each dated Sep, Oct or Nov', () => {
+    expect(cs!.iterations).toHaveLength(8);
+    for (const it of cs!.iterations!) expect(it.when).toMatch(/^(Sep|Oct|Nov)/);
   });
 
-  it('has exactly 5 lessons, each with a broke and a rule', () => {
-    expect(cs!.lessons).toHaveLength(5);
+  it('has exactly 6 lessons (five from M4, the suite measurement from N2), each with a broke and a rule', () => {
+    expect(cs!.lessons).toHaveLength(6);
     for (const l of cs!.lessons) {
       expect(l.broke.trim()).not.toBe('');
       expect(l.rule.trim()).not.toBe('');
     }
+  });
+
+  it('links the n8n reporter page (N2)', () => {
+    expect(cs!.links).toContainEqual(expect.objectContaining({ href: '/projects/n8n-home', kind: 'doc' }));
+  });
+
+  it('states the merge invariant with its ignored-paths caveat, never as byte-for-byte (N2; AH lib/record.sh merge_one)', () => {
+    expect(JSON.stringify(project)).not.toMatch(/byte-for-byte/);
+    expect(cs!.method.verify).toMatch(/outside the paths the suite never reads/);
   });
 
   it('links the repo and this site update', () => {
@@ -89,6 +98,11 @@ describe('agent-harness code excerpt', () => {
 });
 
 describe('agent-harness traceability', () => {
+  it('every digit run in the November rows and lessons appears in the evidence brief (N2)', () => {
+    const text = [...cs!.iterations!.slice(6), ...cs!.lessons.slice(5)].map((x) => JSON.stringify(x)).join(' ');
+    for (const n of new Set(text.match(/\d[\d,.]*\d|\d/g) ?? [])) expect(BRIEF).toContain(n);
+  });
+
   it('every number in every metric value appears in the evidence brief', () => {
     const runs = project.metrics!.flatMap((m) => m.value.match(/\d+(?:\.\d+)?/g) ?? []);
     expect(runs).toEqual(['55', '52', '374', '2.53']);
@@ -113,8 +127,10 @@ describe('agent-harness claims the sources support (M4-05 fact check)', () => {
     expect(JSON.stringify(project)).not.toMatch(/attempted/);
   });
 
-  it("doesn't present the after list as the fix for blocked runs (AH lib/features.mjs deps())", () => {
-    expect(cs!.lessons[4].rule).toMatch(/by default a feature still waits on everything before it/);
+  it('tells the dependency story as it is now: after lists since v3.1, lanes since Oct 26 (AH docs/architecture.md § 6, decisions lanes)', () => {
+    expect(cs!.lessons[4].rule).toMatch(/after list/);
+    expect(cs!.lessons[4].rule).toMatch(/lanes/);
+    expect(cs!.lessons[4].rule).not.toMatch(/proposed/);
   });
 
   it('keeps the quoted "spent" and the one-project scope of the 29–40 s verifies', () => {

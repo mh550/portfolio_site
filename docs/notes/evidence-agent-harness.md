@@ -112,3 +112,68 @@ throwaway repo (~2 min).
   "N2–N5 (14 features) were never attempted". Read it as 71 features planned. Also: the 29–40 s verifies were
   Pathways' only (dj's took 10 min, `journal/runs/2026-10-17-evaluation.md` line 37), and the 45 sessions were
   "spent" in quotes: $0 sessions counted as failed attempts.
+
+## November 2026 update (N2, distilled 2026-11-30; the checkout at `04a0a39`)
+
+Sources, read-only: `journal/decisions/` (one file per decision since 2026-10-21), `findings-and-research/`,
+`docs/plans/2026-11-03-test-suite-redesign-dispatch.md` (Status table and Log), `docs/architecture.md`, `README.md`,
+`lib/record.sh` (`merge_one`, `ignored_only`). Never `journal/raw/`.
+
+### The merge invariant has a caveat now
+
+`lib/record.sh` lines 1289-1291: "the tree that lands on main is the tree that was verified, outside the paths the
+suite's cache key ignores (ignored_only)". `ignored_only` (lines 1168-1180) lets a merge through when main moved only
+in `.harness/runs` plus the `CHECK_KEY_IGNORE` prefixes (default `.harness/runs docs/plans`, `lib/config.sh` line 30),
+paths a check proves the suite never reads (`journal/decisions/2026-10-29-lanes-leftovers.md` lines 19-33;
+`docs/architecture.md` lines 803-807). Introduced 2026-10-29 (R3-03, commit 46b6513). So the page says "the tree that
+was verified, outside the paths the suite never reads", never "byte-for-byte" (the test enforces it).
+
+### Timeline rows 7 and 8
+
+| When | What | Source |
+|---|---|---|
+| 2026-10-19 | v3.1: "milestone dependencies, parking, honest end reasons, weekly budget, debrief page" | commit 921c886, 2026-10-19 01:52 |
+| 2026-10-26 | Lanes: the record lives only on `harness/<run>`; code on `harness-lane/<run>/<m>` in a slot worktree; a lane merges the tag of each dependency main doesn't have yet | `journal/decisions/2026-10-26-lanes.md` lines 12-20 |
+| 2026-10-26 | Why lanes: "usage limits weren't the bottleneck. The bottleneck was the serial driver plus an 8-minute single-file suite" | `journal/decisions/2026-10-26-lanes-first-rollout.md` lines 8-9 |
+| 2026-10-26 | Main merged into a verified tree: files disjoint → the suite in full, re-tagged; overlapping → a verify round | `README.md` § Lanes; `journal/decisions/2026-10-26-lane-rebase-disjoint.md` |
+| 2026-10-29 | A conflict with main goes to a resolve session, then a verify round | `journal/decisions/2026-10-29-conflict-resolution.md`; `README.md` § Lanes |
+| 2026-11-03 | Suite redesign: unit tier, fast and slow tiers, `check.sh --fast`, one resident helper, one full run per coding session | `journal/decisions/2026-11-03-*.md`; the dispatch plan |
+| 2026-11-04 | Origin retries (GitHub refused pushes and fetches 06:07-06:18 on 2026-11-04; six tries, 230 s of waits, 120 s per try) | `journal/decisions/2026-11-04-origin-retries.md` lines 9-20, 29-41 |
+| 2026-11-04 | Fix rounds: a red verify opens a fix round, up to `MAX_FIX_ROUNDS` (2), instead of a card | `journal/decisions/2026-11-04-fix-rounds.md` lines 18-24 |
+| 2026-11-04 | No default end time: "runs go regardless of the time of day; the night is not the unit" | `journal/decisions/2026-11-04-no-default-end-time.md` lines 8-16 |
+| 2026-11-07 | Memory curator: one read-only Opus session at a run's end emits itemized operations on `CLAUDE.md`; tier 1 (`## Gotchas`) committed to a `memory: <run>` PR, tier 2 its own `memory rules` PR, tier 3 proposed only | `journal/decisions/2026-11-07-memory-tiers.md` lines 8-24; `README.md` § Memory curator |
+| 2026-11-07 | One writer: a coding session's `CLAUDE.md` edit is reverted; a fact goes in its entry | `journal/decisions/2026-11-07-memory-one-writer.md` |
+| 2026-11-09 | Memory reviewer: one read-only session between the dry apply and the landing, four questions per operation, `MAX_TURNS=40`, $3 | `journal/decisions/2026-11-09-memory-reviewer.md` lines 15-24 |
+| 2026-11-07 (built) | The n8n event contract: `park`, `needs_michael`, `blocked`, `debrief` POSTed as event JSON v1 (13 keys) with `EVENT_TIMEOUT` 5 s; a 2xx means n8n owns telling Michael; anything else falls back to the push notification "byte for byte" | `journal/decisions/2026-10-22-event-hook-ntfy-fallback.md` lines 3, 19-33 |
+| 2026-11-17 | The first real event through the contract: a desk report, "$0.0784 (Sonnet 5.5, 18,314 in / 4,176 out)" | dispatch plan lines 21, 204, 434 |
+
+### Numbers on the page from this update (verbatim)
+
+| On the page | Source |
+|---|---|
+| "58 % of lane time" (the sessions' own suite runs), "the model 20 %" | `findings-and-research/2026-10-29-run-time-budget.md` lines 11-16: "model 20 %, **the sessions' own suite runs 58 %**", over four runs and 71 sessions |
+| "8-minute single-file suite" | `journal/decisions/2026-10-26-lanes-first-rollout.md` line 9 |
+| "974 to 608 s" (solo suite wall) | `findings-and-research/2026-11-03-resident-helper.md` line 17: "974.2 s → **608.1 s**"; dispatch plan line 215: "measured −37.6 %, 974.2 → 608.1 s" |
+| "41 %" (the suite's share of lane time, every caller, after the redesign) | dispatch plan line 721: "41 %, from 58 %" (D5) |
+| "Nov 17" | dispatch plan line 204 (F10, 2026-11-17 18:50 EST) |
+| "v3.1" | commit 921c886 |
+| "Oct 19 – 30", "Nov 3 – 17" | the timeline rows above |
+| "one resident helper" | `journal/decisions/2026-11-03-resident-helper.md` |
+| "MAX_FIX_ROUNDS (2)" is not on the page; "fix rounds" is | `journal/decisions/2026-11-04-fix-rounds.md` |
+
+### Candidates not on the page until Michael says so
+
+Sums over `ledger/runs.jsonl` rows with `started` ≥ 2026-10-21 (rows 11-12 and 14-41, computed 2026-11-17 with jq;
+no committed file states them): 29 runs across 7 projects, 520 of 521 features passing, 520 verified, 328 merged
+(features, not PRs), $2,355.84, 244.2 wall-hours; agent-harness alone 20 runs, 260 of 261, $1,162.93. PR merges on
+the harness's main since 2026-10-21: 180 (from the commit log, not a file). These would refresh the metric strip or
+the outcome; the Oct 17 strip (55 / 52 / +374 / $2.53) stays until he decides.
+
+### Corrections
+
+- 2026-11-30 (N2): the method's verify step and D-H17 said "byte-for-byte". Since 2026-10-29 the harness's own words
+  carry the ignored-paths caveat (above); the page now says "outside the paths the suite never reads".
+- 2026-11-30 (N2): lesson 5 said blocking only on declared dependencies was "the next proposed change". v3.1
+  (2026-10-19) added milestone dependencies and every feature carries an `after` list (`docs/architecture.md` § 6, the
+  feature-list contract; § 1 "Milestones are the unit of merge … each once the milestones it depends on have"); lanes
+  (2026-10-26) run independent milestones side by side.

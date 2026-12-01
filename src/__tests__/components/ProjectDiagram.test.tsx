@@ -56,7 +56,7 @@ describe('n8n-home architecture diagram (N1)', () => {
 });
 
 describe('agent-harness architecture diagram', () => {
-  it.each(['CLI', 'driver', 'initializer', 'session', 'suite', 'verify', 'PR', 'main', 'INBOX'])(
+  it.each(['CLI', 'driver', 'initializer', 'session', 'suite', 'verify', 'PR', 'main', 'INBOX', 'n8n', 'curator'])(
     'names %s (acronyms in capitals, other words in any case)',
     (word) => {
       const { getByRole } = render(<ProjectDiagram diagram="agent-harness" />);
@@ -77,11 +77,13 @@ describe('agent-harness architecture diagram', () => {
 describe('harness-evolution diagram', () => {
   const iterations = getProjectBySlug('agent-harness')!.caseStudy!.iterations!;
 
-  it('shows the six stages in DOM order, each with its when and its short line from the data', () => {
+  it('shows the eight stages in DOM order, each with its when and its short line from the data (N2: four per row from md)', () => {
     const { getByRole } = render(<ProjectDiagram diagram="harness-evolution" />);
+    expect(getByRole('img').firstElementChild).toHaveClass('md:grid-cols-4');
+    expect(getByRole('img').firstElementChild).not.toHaveClass('md:grid-cols-6');
     const stages = within(getByRole('img')).getAllByRole('listitem');
-    expect(stages).toHaveLength(6);
-    const expected = ['long sessions', 'runbook + loop', 'orchestrator + subagents', 'harness v1', 'harness v2', 'harness v3'];
+    expect(stages).toHaveLength(8);
+    const expected = ['long sessions', 'runbook + loop', 'orchestrator + subagents', 'harness v1', 'harness v2', 'harness v3', 'v3.1 + lanes', 'suite, memory, events'];
     stages.forEach((stage, i) => {
       const text = stage.textContent!;
       expect(text.toLowerCase()).toContain(expected[i]);
@@ -99,11 +101,11 @@ describe('harness-evolution diagram', () => {
     }
   });
 
-  it('stacks in one column and becomes a six-column row from md', () => {
+  it('stacks in one column and becomes two rows of four from md (N2: eight stages)', () => {
     const { getByRole } = render(<ProjectDiagram diagram="harness-evolution" />);
     const list = within(getByRole('img')).getByRole('list');
     expect(list.className).toMatch(/\bgrid-cols-1\b/);
-    expect(list.className).toMatch(/\bmd:grid-cols-6\b/);
+    expect(list.className).toMatch(/\bmd:grid-cols-4\b/);
   });
 });
 
@@ -257,12 +259,14 @@ describe('form-simplification diagram (M6-03)', () => {
     expect(grid).toHaveClass('md:items-start');
   });
 
-  it('says in its label and caption that the simplification is specified, not yet built', () => {
+  it('says in its label and caption that the simplification was specified Oct 16 and built Oct 21 (N3)', () => {
     const { container, getByRole } = render(<ProjectDiagram diagram="form-simplification" />);
     const label = getByRole('img').getAttribute('aria-label')!;
-    expect(label).toContain('not yet built');
+    expect(label).toContain('built on Oct 21');
+    expect(label).not.toContain('not yet built');
     expect(label).toContain('None, Little, Some, Enough, Too much');
-    expect(container.querySelector('figcaption')!.textContent).toContain('not yet built');
+    expect(container.querySelector('figcaption')!.textContent).toContain('built on Oct 21');
+    expect(container.querySelector('figcaption')!.textContent).not.toContain('not yet built');
   });
 });
 
