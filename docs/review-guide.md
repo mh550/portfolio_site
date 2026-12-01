@@ -429,3 +429,12 @@ Plan `docs/plans/2026-11-30-N3-hit-list-status.md`; brief `docs/notes/evidence-h
   agent repo); the site URL was fixed by PR #34.
 - Look at (390): the timeline's last row and the diagram caption.
 
+
+## N4: the agent-harness outcome since October (2026-12-01)
+
+Plan `docs/plans/2026-11-30-N2-agent-harness-november.md` (the metric-strip paragraph); brief
+`docs/notes/evidence-agent-harness.md` § The since-October sums. Michael's call of 2026-12-01.
+- Changed: the outcome paragraph on `/projects/agent-harness` gains one sentence with the ledger sums between Oct 21
+  and Nov 11 (29 more runs across 7 projects, 520 of 521 features passing) and its last sentence says the site
+  updates are harness runs; the metric strip keeps the Oct 17 numbers as the one-day proof. Nothing else moves.
+- Look at (390): the outcome paragraph under "Outcome". Captures: `docs/screenshots/v3/N4-projects_agent-harness-*.png`.

@@ -161,13 +161,15 @@ was verified, outside the paths the suite never reads", never "byte-for-byte" (t
 | "one resident helper" | `journal/decisions/2026-11-03-resident-helper.md` |
 | "MAX_FIX_ROUNDS (2)" is not on the page; "fix rounds" is | `journal/decisions/2026-11-04-fix-rounds.md` |
 
-### Candidates not on the page until Michael says so
+### The since-October sums (N4; on the page since 2026-12-01, one sentence in the outcome)
 
-Sums over `ledger/runs.jsonl` rows with `started` ≥ 2026-10-21 (rows 11-12 and 14-41, computed 2026-11-17 with jq;
-no committed file states them): 29 runs across 7 projects, 520 of 521 features passing, 520 verified, 328 merged
-(features, not PRs), $2,355.84, 244.2 wall-hours; agent-harness alone 20 runs, 260 of 261, $1,162.93. PR merges on
-the harness's main since 2026-10-21: 180 (from the commit log, not a file). These would refresh the metric strip or
-the outcome; the Oct 17 strip (55 / 52 / +374 / $2.53) stays until he decides.
+Sums over `ledger/runs.jsonl` rows with `started` ≥ 2026-10-21 (rows 11-12 and 14-41, computed 2026-11-17 with jq and
+recomputed 2026-12-01, the file unchanged since 2026-11-11): **29 runs across 7 projects, 520 of 521 features
+passing**, 520 verified, 328 merged (features, not PRs), $2,355.84, 244.2 wall-hours; first `started` 2026-10-21, last
+2026-11-11 (so the page says "between Oct 21 and Nov 11"); agent-harness alone 20 runs, 260 of 261, $1,162.93. PR
+merges on the harness's main since 2026-10-21: 180 (from the commit log, not a file). Michael's call (2026-12-01): the
+Oct 17 strip (55 / 52 / +374 / $2.53) stays as the one-day proof; the outcome gains the run and feature counts.
+Not on the page: the dollar and hour sums, the merged count, the PR count.
 
 ### Corrections
 

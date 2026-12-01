@@ -19,9 +19,11 @@ update (every number and date, with file:line) and, read-only, `/home/mh550/proj
 | diagram `agent-harness`, "Around it" | 4 nodes | 6: Memory curator; Events → n8n (with the fallback) | the words test gains `n8n` and `curator` |
 | diagram `harness-evolution` | `md:grid-cols-6`, one row | `md:grid-cols-4`, two rows of four from md | eight 100 px columns would not hold the labels |
 
-**Left as is, Michael's call:** the metric strip (55 / 52 / +374 / ≈ $2.53, the Oct 17 numbers) and the outcome
-paragraph. The brief's § Candidates holds the since-October sums (29 runs, 7 projects, 520 of 521 features) with how
-they were computed; they go on the page only if he says so, because no committed file states them.
+**The metric strip, Michael's call (made 2026-12-01, N4):** the strip keeps the Oct 17 numbers (55 / 52 / +374 /
+≈ $2.53) as the one-day proof; the outcome gains one sentence with the since-October sums from the brief (29 runs,
+7 projects, 520 of 521 features, between Oct 21 and Nov 11), and its last sentence says the site updates are harness
+runs, not "a v3 run". Test: `case-study-agent-harness.test.ts` pins the sentence, the unchanged strip and every
+digit against the brief.
 
 ## Copy (final)
 
