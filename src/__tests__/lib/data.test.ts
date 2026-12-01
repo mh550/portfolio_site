@@ -14,8 +14,8 @@ import {
 } from '@/lib/data';
 
 describe('projects data', () => {
-  it('exports an array with 10 projects', () => {
-    expect(projects).toHaveLength(10);
+  it('exports an array with 11 projects', () => {
+    expect(projects).toHaveLength(11);
   });
 
   it('each project has required fields', () => {
@@ -53,19 +53,20 @@ describe('projects data', () => {
     expect(new Set(slugs).size).toBe(slugs.length);
   });
 
-  it('carries the D59 order on every project', () => {
+  it('carries the D59 order (updated 2026-11-30, N1) on every project', () => {
     const orders = Object.fromEntries(projects.map((p) => [p.slug, p.order]));
     expect(orders).toEqual({
       'agent-harness': 1,
-      'voice-concierge': 2,
+      'n8n-home': 2,
       'ghl-jobtread-integration': 3,
-      'ringcentral-jobtread-integration': 4,
-      'home-media-server': 5,
-      'linear-ai-workflow': 6,
-      'hit-list': 7,
-      'paint-estimator': 8,
-      'mirrored-google-calendars': 9,
-      cherished: 10,
+      'voice-concierge': 4,
+      'ringcentral-jobtread-integration': 5,
+      'home-media-server': 6,
+      'linear-ai-workflow': 7,
+      'hit-list': 8,
+      'paint-estimator': 9,
+      'mirrored-google-calendars': 10,
+      cherished: 11,
     });
   });
 
@@ -82,15 +83,16 @@ describe('projects data', () => {
 
 describe('getTopProjects', () => {
   it('returns the first n featured projects by order', () => {
-    expect(getTopProjects(3).map((p) => p.slug)).toEqual(['agent-harness', 'voice-concierge', 'ghl-jobtread-integration']);
+    expect(getTopProjects(3).map((p) => p.slug)).toEqual(['agent-harness', 'n8n-home', 'ghl-jobtread-integration']);
   });
 
   it('returns every featured project, sorted by order, when n exceeds the count', () => {
     const slugs = getTopProjects(10).map((p) => p.slug);
     expect(slugs).toEqual([
       'agent-harness',
-      'voice-concierge',
+      'n8n-home',
       'ghl-jobtread-integration',
+      'voice-concierge',
       'ringcentral-jobtread-integration',
       'home-media-server',
       'linear-ai-workflow',

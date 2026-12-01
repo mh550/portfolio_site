@@ -30,6 +30,18 @@ describe('MediaGallery', () => {
     expect(screen.getByText('caption 1').tagName).toBe('FIGCAPTION');
   });
 
+  // N1: one landscape screenshot (the n8n canvas) spans the column, so it stays legible from sm up (D105).
+  it('spans the full width for a single sized landscape image, and only then', () => {
+    const canvas: ProjectMedia = { type: 'image', src: '/canvas.png', alt: 'a canvas', width: 1600, height: 900 };
+    const { container } = render(<MediaGallery media={[canvas]} />);
+    expect(container.firstElementChild).toHaveClass('grid-cols-1');
+    expect(container.firstElementChild).not.toHaveClass('sm:grid-cols-2');
+    expect(container.firstElementChild).not.toHaveClass('sm:grid-cols-3');
+    expect(screen.getByAltText('a canvas')).toHaveAttribute('sizes', '(max-width: 768px) 100vw, 768px');
+    const two = render(<MediaGallery media={[canvas, { ...canvas, src: '/canvas-2.png', alt: 'another' }]} />);
+    expect(two.container.firstElementChild).toHaveClass('sm:grid-cols-2');
+  });
+
   it('puts an all-portrait list in one column on phones and three from sm', () => {
     const { container } = render(<MediaGallery media={[portrait(1), portrait(2), portrait(3)]} />);
     expect(container.firstElementChild).toHaveClass('grid-cols-1', 'sm:grid-cols-3');

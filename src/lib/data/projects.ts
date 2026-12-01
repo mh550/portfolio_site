@@ -15,7 +15,8 @@ export type DiagramKey =
   | 'media-server'
   | 'hit-list'
   | 'form-simplification'
-  | 'voice-concierge';
+  | 'voice-concierge'
+  | 'n8n-home';
 
 export interface ProjectMedia {
   type: 'image' | 'video';
@@ -323,6 +324,182 @@ merge_one() {
     },
   },
   {
+    slug: 'n8n-home',
+    title: 'n8n Harness Reporter: self-hosted workflows kept as code, tested in a throwaway container',
+    company: 'Personal · home server',
+    shortDescription:
+      'My self-hosted n8n, kept as code: seven workflows that turn the agent harness\'s events into a desk report and a one-tap phone card, each tested in a throwaway container before a deploy that checks itself and knows how to roll back.',
+    categories: ['integration', 'systems', 'ai'],
+    techStack: ['n8n', 'JavaScript', 'Node.js', 'Bash', 'Docker', 'Claude Code'],
+    featured: true,
+    order: 2,
+    thumbnail: {
+      type: 'image',
+      src: '/projects/n8n-home/10-event-intake.png',
+      alt: 'The n8n editor canvas of the event-intake workflow: sixteen nodes left to right, from the harness webhook through validate, store and a 200 response to a route by kind that starts the desk report or the phone card, with three sticky notes above.',
+      width: 1600,
+      height: 900,
+    },
+    metrics: [
+      { value: '7', label: 'workflows kept as code' },
+      { value: '85', label: 'checks in 147 s, fresh clone' },
+      { value: '219', label: 'unit tests on the node library' },
+      { value: '3 lines', label: 'per Code node' },
+    ],
+    detail: {
+      problem:
+        'After a night of harness runs, knowing where things stood meant opening a Claude session and asking for a state of the union, then reading reports written as if I had watched every session. I wanted a desk report that explains itself to a product owner and remembers what it has already told me, and a phone card that turns "needs Michael" into a question I can answer with one tap. And I wanted n8n where it earns its place: at the edges, where a system meets me or an outside service, not inside systems that already have their own tested code.',
+      approach:
+        'Seven n8n workflows kept as exported JSON under version control, their logic in a tested Node library, a test rig that runs them in a throwaway container, and a deploy script that checks its own work.',
+      challenges:
+        'Code on a canvas is untestable, a notification that depends on n8n being up is a notification that can be lost, and a deploy without a post-check is a guess.',
+      outcome:
+        'The reporter went live on Oct 27, 2026, built in one day after a five-day block, 34 features in a harness run of its own. Seven workflows run on my home server: the intake stores each harness event and answers inside the harness\'s 5 s timeout, the desk report and the phone card follow, a shared memory keeps what each report has already explained, and an error workflow turns any failed execution into the plain notification the harness would have sent. From a fresh clone the suite passed 85 checks in 147 s; the library alone has 219 unit tests, and every Code node is 3 lines. The deploy script\'s own post-check failed the first live deploy, and the run rolled back to the previous snapshot before fixing the check. The first real event crossed on Nov 17: one desk report for about 8 cents.',
+      codeSnippets: [
+        {
+          title: 'lib/intake.js · the intake refuses what it does not understand, before anything else runs',
+          language: 'javascript',
+          // Verbatim lib/intake.js lines 16–36 at n8n-home 2059125 (case-study-n8n-home.test.ts checks it).
+          code: `// Every problem with the body as an event the intake takes (empty = take it).
+function eventProblems(body) {
+  if (typeOf(body) !== 'object') return [\`body is not a JSON object (\${typeOf(body)})\`];
+  const have = Object.keys(body);
+  const missing = EVENT_KEYS.filter((k) => !have.includes(k));
+  const extra = have.filter((k) => !EVENT_KEYS.includes(k));
+  if (missing.length || extra.length) return [\`keys: missing [\${missing}] extra [\${extra}]\`];
+  const p = [];
+  if (body.v !== 1) p.push(\`v is \${JSON.stringify(body.v)}: only v1 is taken\`);
+  if (typeof body.id !== 'string' || !ID_GUARD.test(body.id)) p.push(\`id \${JSON.stringify(body.id)} does not match \${ID_GUARD.source}\`);
+  if (!ROUTED_KINDS.includes(body.kind)) p.push(\`kind \${JSON.stringify(body.kind)} is not one n8n handles (\${ROUTED_KINDS.join(', ')})\`);
+  if (!(typeof body.at === 'string' && ISO_AT.test(body.at) && !Number.isNaN(Date.parse(body.at)))) p.push(\`at \${JSON.stringify(body.at)} is not ISO 8601 with Z or an offset\`);
+  for (const k of ['title', 'body']) if (typeof body[k] !== 'string') p.push(\`\${k} is \${typeOf(body[k])}, not a string\`);
+  if (!['high', ''].includes(body.priority)) p.push(\`priority \${JSON.stringify(body.priority)} is not "high" or ""\`);
+  for (const k of ['project', 'run', 'feature', 'click', 'actions', 'context'])
+    if (!['string', 'null'].includes(typeOf(body[k]))) p.push(\`\${k} is \${typeOf(body[k])}, not a string or null\`);
+  if (body.kind === 'debrief' && typeof body.context !== 'string') p.push('a debrief needs a context path');
+  // A lone surrogate can't be sent as UTF-8 (encodeURIComponent throws on it): refuse it here, not with a 500 later.
+  for (const k of EVENT_KEYS) if (typeof body[k] === 'string' && !wellFormed(body[k])) p.push(\`\${k} has a lone surrogate\`);
+  return p;
+}`,
+        },
+      ],
+      media: [
+        {
+          type: 'image',
+          src: '/projects/n8n-home/10-event-intake.png',
+          alt: 'The n8n editor canvas of the event-intake workflow: sixteen nodes left to right, from the harness webhook through validate, store and a 200 response to a route by kind that starts the desk report or the phone card, with three sticky notes above.',
+          caption:
+            'Workflow 10, event intake, as published on my instance. The 200 goes out as soon as the event is on disk; the report or the card starts after it. Nothing on the canvas names a host or a secret.',
+          width: 1600,
+          height: 900,
+        },
+      ],
+      architectureDiagram: 'n8n-home',
+    },
+    caseStudy: {
+      role: 'Designer and operator',
+      timeframe: 'Oct – Nov 2026',
+      method: {
+        diagnose:
+          'Each of my systems already links its own parts with owned code, tests and safety rules: the music server\'s queue is a database table, the harness\'s is a folder of files. What none of them had was a good edge: a place where a system meets me or an outside service, with credentials in one hand, a history per execution and an error path. That is what n8n is for, and the harness reporter was the right first job: its alerts were plain text, its reports assumed I had watched every session, and giving direction on an open question meant a terminal.',
+        decide:
+          'Workflows are code: exported JSON under version control with fixed ids, the source of truth for what runs. Logic lives in a Node library the Code nodes require, so it is unit-tested and never edited on the canvas. Settings reach a workflow as environment variables and secrets as named credentials. And the contract with the harness fails safe: n8n answers 200 only once the event is on disk, and anything else makes the harness send its own notification, so a dead n8n degrades to the old alert, never to silence.',
+        build:
+          'Seven workflows: event intake, the desk report and its page, a memory sub-workflow over three JSONL files, the phone card and its answer webhook, and an error handler that is every other workflow\'s error workflow. The card writes a request file into the one harness folder n8n may write, and a path unit on the host turns it into a harness command, so the option I tap on my phone reaches the run. A harness run built it, 34 features in one day, with me answering two blocking questions and making the credentials.',
+        verify:
+          'The suite starts a throwaway n8n container on the pinned image, imports dummy credentials and the workflows, publishes each by id, and drives every webhook against a fake Claude and a fake notification server, then removes the container even on Ctrl-C. A canvas lint checks the JSON too: named nodes, sticky notes, nothing that reads as a host, a topic or a token. The deploy script runs a dry run under a lock, refuses a dirty or unpushed tree and the backup window, and after deploying checks every workflow\'s publish state and compares the library byte for byte before it records the commit.',
+        simplify:
+          'The first version embedded 1,464 lines of library into each Code node, and the verify failed it against the rule "no Code node over 150 lines". Now the library is a read-only module the container mounts and every Code node is the same 3 lines. The card is two stateless webhooks rather than a Wait node holding an execution open for days, and memory is three JSONL files rather than a data table, because a text file I can read and correct by hand is the right size for one reader.',
+      },
+      decisions: [
+        {
+          id: 'D-N7',
+          title: 'Answer on receipt, or not at all',
+          chose: 'an intake that stores the event, answers 200 before any model call, and answers 422 or 503 to anything it will not handle,',
+          over: 'answering once the report or the card is built',
+          because:
+            'the harness waits 5 s at most and reads a 2xx as "n8n now owns telling Michael", so the only honest 200 is one that nothing after it can lose.',
+          cost: 'A failure after the 200 has to reach me another way: the error workflow reads the stored event and sends the plain alert the harness would have.',
+        },
+        {
+          id: 'D-N6',
+          title: 'Logic in a library, 3 lines on the canvas',
+          chose: 'plain functions in a Node library that every Code node requires as a read-only module,',
+          over: 'code typed into the Code nodes',
+          because:
+            'code on a canvas has no unit tests and no diff; a library has both, and a check fails the suite when a node and the library drift.',
+          cost: 'Whoever can write the library runs code in n8n\'s task runner after the next restart, outside n8n\'s own history; the mount is read-only and the loader takes only the library\'s own file names.',
+        },
+        {
+          id: 'D-N2',
+          title: 'Settings in the environment, secrets by name',
+          chose:
+            'non-secret settings as environment variables read in one Config node per workflow, and secrets as n8n credentials referenced by name,',
+          over: 'secrets in environment variables too',
+          because:
+            'a value in an environment variable shows up in execution data while a credential is redacted, and n8n re-links an imported workflow to a credential by type and name, so the rig can import dummies under the real names.',
+        },
+        {
+          id: 'D-N5',
+          title: 'The card is two stateless webhooks',
+          chose: 'one webhook that renders the card from a stored file and one that takes the answer and writes the request,',
+          over: 'a Wait node that pauses the execution until a form is submitted',
+          because:
+            'a question I may answer days later should not hold an execution open for days, and a plain POST is easy to drive from the test rig.',
+          cost: 'The answer needs the card\'s own token in the form, since the event id travels in a public notification.',
+        },
+        {
+          id: 'D-N28',
+          title: 'A failed workflow still tells me',
+          chose:
+            'an error workflow that every other workflow names, which reads the failed execution\'s stored event and sends the plain alert the harness would have sent,',
+          over: 'letting a failed card or report fail quietly',
+          because: 'the 200 made n8n responsible for the message, so a failure after it is downgraded to the old alert, never dropped.',
+          cost: 'n8n hands the error workflow no data from the failed execution, so the card and the report first write a small record naming their event.',
+        },
+        {
+          id: 'D-N3',
+          title: 'Memory is three text files',
+          chose:
+            'three append-only JSONL files for concepts explained, questions asked and reports sent, merged by rule with the later line winning,',
+          over: 'n8n\'s data tables',
+          because: 'one reader and a few lines a day do not need a table, and a text file is something I can read and correct by hand.',
+          cost: 'No lock between writers: two reports at once could each miss the other\'s lines, which the merge rules tolerate rather than prevent.',
+        },
+      ],
+      lessons: [
+        {
+          broke:
+            'The first live deploy failed its own post-check: the check loaded each library file alone, and the card file needs the report file. The instance was fine; the check was wrong.',
+          rule: 'A failed post-check is a rollback first and a fix second. The run restored the previous compose file and database snapshot, fixed the check, then deployed again.',
+        },
+        {
+          broke:
+            'The first build embedded the whole 1,464-line library into every Code node to satisfy "no Code node over 150 lines" in spirit, and the verify failed it on the letter.',
+          rule: 'A rule a verifier can count is the rule. Nodes now require the library as a module, so each one is 3 lines, and the suite fails on any node over 150.',
+        },
+        {
+          broke:
+            'A failed card or report re-sent the stored event\'s whole body, a parked question that can name paths and settings, to the public notification topic.',
+          rule: 'On a public topic a message carries a title and a link, never the question. The error fallback sends the failure line as its whole body unless the topic is marked private.',
+        },
+        {
+          broke:
+            'The run\'s first feature needed a permission only I could grant, and the driver treated the block as one chain: nothing independent ran for five days while the question waited for me.',
+          rule: 'Ask the one question that unblocks, in a form I can answer from my phone. That is what the card is for.',
+        },
+        {
+          broke:
+            'In n8n 2.42.5 an imported workflow comes in unpublished and the documented bulk activate does nothing, so nothing answered until each one was published by id.',
+          rule: 'Publish each workflow by id after the import, and let the JSON\'s own active flag be the publish list.',
+        },
+      ],
+      links: [{ label: 'Agent Harness, the system it reports on', href: '/projects/agent-harness', kind: 'doc' }],
+      builtWith:
+        'I designed the reporter and its contract with the harness, approved the design, answered the run\'s questions and made the credentials. A harness run of Claude Code agents wrote the workflows, the library, the rig and the deploy script under that direction, including both live deploys.',
+    },
+  },
+  {
     slug: 'ghl-jobtread-integration',
     title: 'GoHighLevel ↔ JobTread Integration',
     company: 'Builder Clarity',
@@ -381,7 +558,7 @@ async function findOrCreateContact(ghlContact, jobtread) {
     categories: ['integration', 'ai'],
     techStack: ['Linear', 'MCP', 'Claude Code', 'AI Agents', 'Git'],
     featured: true,
-    order: 6,
+    order: 7,
     metrics: [
       { value: '2×', label: 'sprint throughput' },
       { value: '~80%', label: 'less bug-filing time' },
@@ -409,7 +586,7 @@ async function findOrCreateContact(ghlContact, jobtread) {
     techStack: ['Python', 'SQLite', 'Docker Compose', 'Navidrome', 'beets', 'ffmpeg', 'JavaScript', 'restic'],
     githubUrl: 'https://github.com/mh550/dj-crate-streaming',
     featured: true,
-    order: 5,
+    order: 6,
     metrics: [
       { value: '831', label: 'songs, self-hosted, identical copies removed' },
       { value: '1,405', label: 'playlist entries kept intact through the retag and dedupe' },
@@ -619,7 +796,7 @@ async function findOrCreateContact(ghlContact, jobtread) {
     techStack: ['React Native', 'Expo', 'TypeScript', 'expo-router', 'zustand', 'SQLite', 'react-native-maps', 'Jest', 'GitHub Actions'],
     githubUrl: 'https://github.com/mh550/hit-list',
     featured: true,
-    order: 7,
+    order: 8,
     metrics: [
       { value: '374', label: 'tests in 37 suites, and the phone still found a crash' },
       { value: '20+ → 7', label: 'fields on a spot, specified Oct 16 after using it, not yet built' },
@@ -785,7 +962,7 @@ async function findOrCreateContact(ghlContact, jobtread) {
     techStack: ['Python', 'LiveKit Agents', 'LiveKit Inference', 'Anthropic API', 'SQLite', 'Next.js', 'TypeScript', 'Claude Code'],
     githubUrl: 'https://github.com/mh550/voice-concierge',
     featured: true,
-    order: 2,
+    order: 4,
     detail: {
       problem:
         'By default a LiveKit voice agent forgets you when the call ends, and memory is easy to add badly. A store call awaited inside the turn is a pause the caller hears. An extractor that reads the whole transcript can store what the agent said, or the part of a reply the visitor talked over, as if the visitor had said it. I wanted a concierge for this site that remembers returning visitors, by voice or by text, and lets each of them see and erase what it keeps.',
@@ -893,7 +1070,7 @@ async function findOrCreateContact(ghlContact, jobtread) {
     categories: ['integration'],
     techStack: ['n8n', 'Zapier', 'REST APIs', 'Webhooks', 'JavaScript'],
     featured: true,
-    order: 4,
+    order: 5,
     metrics: [
       { value: '1 thread', label: 'per customer' },
       { value: 'Zapier → n8n', label: 'platform migration' },
@@ -919,7 +1096,7 @@ async function findOrCreateContact(ghlContact, jobtread) {
     categories: ['full-stack'],
     techStack: ['React Native', 'TypeScript', 'Node.js'],
     featured: true,
-    order: 8,
+    order: 9,
     metrics: [
       { value: '3 levels', label: 'job → area → feature → task' },
       { value: 'Go-live', label: 'joined at launch' },
@@ -945,7 +1122,7 @@ async function findOrCreateContact(ghlContact, jobtread) {
     categories: ['full-stack', 'integration'],
     techStack: ['Next.js', 'Supabase', 'Pipedream', 'Google Calendar API', 'TypeScript'],
     featured: false,
-    order: 9,
+    order: 10,
     detail: {
       problem:
         'A client needed a working Google Calendar mirroring tool but had inherited a codebase with fundamental architectural flaws that made it unreliable and unmaintainable.',
@@ -967,7 +1144,7 @@ async function findOrCreateContact(ghlContact, jobtread) {
     categories: ['full-stack', 'education'],
     techStack: ['Next.js', 'MongoDB', 'TypeScript', 'AGILE/Scrum'],
     featured: false,
-    order: 10,
+    order: 11,
     detail: {
       problem:
         'Course project: design and build a social platform centered on positive, wellness-focused interactions rather than engagement-maximizing mechanics.',

@@ -406,3 +406,15 @@ Docs only; nothing on the site changed. Read in this order:
   hour ranges. Recommends borrowing from WebTUI inside direction 1. Its § Review (P6-04) records the URL, number and
   render checks: 46 URLs all 200, both HTML files self-contained, 0 console errors, no sideways scroll at 390.
 - Questions: which of the three directions, and is B the /projects you want?
+
+## N1: n8n-home case study (2026-11-30, for the n8n application)
+
+Plan `docs/plans/2026-11-30-N1-n8n-home.md`; brief `docs/notes/evidence-n8n-home.md`; decisions D59 (updated), D105.
+- Changed: a new case study `/projects/n8n-home` at order 2 (voice-concierge moves to 4), so it is second on the home
+  page, `/projects` and `/card`; the `n8n-home` diagram; the B6-10 canvas as thumbnail and gallery image; a one-item
+  landscape gallery now spans the column; skills-graph edges for the project. No repo link: `mh550/n8n-home` is private.
+- Look at (390): the metric strip, the diagram stacked, the code block scrolling inside itself, the canvas under
+  "A Closer Look"; on the home page and `/card`, that the second card is the n8n reporter. Captures: `docs/screenshots/v3/N1-*.png`.
+- Yours: the title length at 390 (seven lines); whether to make the repo public and add the link (one line in
+  `projects.ts` plus `caseStudy.links`, and the test's "links no repo" case flips).
+

@@ -161,6 +161,7 @@ const projectStacks: Record<string, string[]> = {
     'harness-engineering', 'context-engineering', 'agent-memory', 'durable-state', 'eval-gates', 'claude-code',
     'bash', 'nodejs', 'git',
   ],
+  'n8n-home': ['n8n', 'webhooks', 'javascript', 'nodejs', 'bash', 'docker-compose', 'self-hosting', 'claude-code'],
   'voice-concierge': ['agent-memory', 'livekit-agents', 'claude-code', 'python', 'typescript', 'nextjs', 'sqlite'],
   'ghl-jobtread-integration': ['multi-tenant', 'oauth', 'pipedream', 'supabase', 'rest', 'webhooks', 'javascript'],
   'ringcentral-jobtread-integration': ['n8n', 'zapier', 'rest', 'webhooks', 'javascript'],
