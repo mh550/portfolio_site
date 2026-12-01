@@ -43,12 +43,22 @@ describe('hit-list entry', () => {
     expect(cs!.decisions.map((d) => d.id)).toEqual(['D1', 'D2', 'D3', 'D12', 'D21', 'D22']);
   });
 
-  it('has 6 iterations, the last saying the simplification is specified, not yet built', () => {
-    expect(cs!.iterations).toHaveLength(6);
-    const last = cs!.iterations![5];
+  it('has 7 iterations, the last saying the harness built the simplification and then accounts and sharing (N3)', () => {
+    expect(cs!.iterations).toHaveLength(7);
+    const last = cs!.iterations![6];
     const text = `${last.what} ${last.why}`;
-    expect(text).toContain('specified');
-    expect(text).toContain('not yet built');
+    expect(text).toContain('39 features');
+    expect(text).toContain('76 features');
+    expect(text).toContain('nothing is deployed');
+  });
+
+  it('no longer says "not yet built" anywhere: the simplification was built on Oct 21 (N3)', () => {
+    expect(JSON.stringify(project)).not.toContain('not yet built');
+  });
+
+  it('every digit run in the status update (iteration 7, the outcome) appears in the evidence brief (N3)', () => {
+    const text = JSON.stringify([cs!.iterations![6], project.detail.outcome, cs!.method.simplify]);
+    for (const n of new Set(text.match(/\d[\d,.]*\d|\d/g) ?? [])) expect(BRIEF).toContain(n);
   });
 
   it("has 5 lessons, including '7679.1 mi', flexGrow and crypto.getRandomValues on Hermes", () => {
@@ -116,13 +126,14 @@ describe('hit-list traceability and privacy', () => {
     }
   });
 
-  it('never presents the seven-field form as built', () => {
+  it('presents the seven-field form as built on Oct 21, by a harness run (N3; HL harness-log 2026-10-21 14:39)', () => {
     const { simplify } = cs!.method;
-    expect(simplify).toContain('specified, not yet built');
+    expect(simplify).toContain('built it from that spec on Oct 21');
     for (const id of ['D21', 'D22']) {
-      expect(cs!.decisions.find((d) => d.id === id)!.cost).toMatch(/^Specified, not yet built\./);
+      expect(cs!.decisions.find((d) => d.id === id)!.cost).toMatch(/^Built Oct 21\./);
     }
-    expect(project.detail.outcome).toContain('specified, not yet built');
+    expect(project.detail.outcome).toContain('On Oct 21 a harness run built that simplification');
+    expect(project.detail.outcome).toContain('nothing is deployed');
   });
 });
 
@@ -148,8 +159,8 @@ describe('hit-list review fixes (M6-05)', () => {
     expect(text).not.toMatch(/built every screen(?! but the map)/);
   });
 
-  it('says the simplification is a spec in the metric label and the method', () => {
-    expect(project.metrics![1].label).toMatch(/specified Oct 16.*not yet built/);
+  it('says the simplification was specified Oct 16 and built Oct 21 in the metric label, and the method opens on the spec', () => {
+    expect(project.metrics![1].label).toMatch(/specified Oct 16.*built Oct 21/);
     expect(cs!.method.simplify).toMatch(/^After using it, I wrote a spec/);
   });
 

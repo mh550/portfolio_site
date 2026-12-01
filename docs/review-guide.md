@@ -418,3 +418,14 @@ Plan `docs/plans/2026-11-30-N1-n8n-home.md`; brief `docs/notes/evidence-n8n-home
 - Yours: the title length at 390 (seven lines); whether to make the repo public and add the link (one line in
   `projects.ts` plus `caseStudy.links`, and the test's "links no repo" case flips).
 
+## N3: HitList's status lines (2026-11-30)
+
+Plan `docs/plans/2026-11-30-N3-hit-list-status.md`; brief `docs/notes/evidence-hit-list.md` § Status update.
+- Changed: every "specified, not yet built" on `/projects/hit-list` (a metric label, the Simplify step, two decision
+  costs, the last timeline row, the form diagram's caption and label) now says built Oct 21; a seventh timeline row
+  covers the two harness runs (39 features; accounts and sharing, 76 features, local stack only, nothing deployed);
+  the outcome gains one sentence. No numbers beyond those two counts and the dates.
+- Checked and left alone: `/projects/voice-concierge` still says no latency numbers are measured (none exist in the
+  agent repo); the site URL was fixed by PR #34.
+- Look at (390): the timeline's last row and the diagram caption.
+

@@ -818,7 +818,7 @@ async function findOrCreateContact(ghlContact, jobtread) {
     order: 8,
     metrics: [
       { value: '374', label: 'tests in 37 suites, and the phone still found a crash' },
-      { value: '20+ → 7', label: 'fields on a spot, specified Oct 16 after using it, not yet built' },
+      { value: '20+ → 7', label: 'fields on a spot, specified Oct 16 after using it, built Oct 21' },
       { value: 'SDK 54 → 57', label: 'Expo upgrade in three one-version hops, each one green' },
     ],
     detail: {
@@ -829,7 +829,7 @@ async function findOrCreateContact(ghlContact, jobtread) {
       challenges:
         'A green test suite hid a crash, a foreign-key difference and layout bugs that only the phone, or the framework\'s source, could show.',
       outcome:
-        'When the second session wrapped up on the evening of Oct 15, the app worked end to end in tests and bundled for iOS: Quick Add, batch import grouped by place, the list and the Apple Maps view, search and sort, all offline-first. The suite stood at 374 tests in 37 suites with CI green, expo-doctor at 21/21 and a 4.1 MB iOS bundle. Then, on my iPhone in Expo Go, importing several photos crashed. Once that was fixed I used it, and on Oct 16 my feedback became a spec for the cut to seven fields. As of Oct 18 that simplification is specified, not yet built. The app still loads in Expo Go from my desktop; a TestFlight build comes later.',
+        'When the second session wrapped up on the evening of Oct 15, the app worked end to end in tests and bundled for iOS: Quick Add, batch import grouped by place, the list and the Apple Maps view, search and sort, all offline-first. The suite stood at 374 tests in 37 suites with CI green, expo-doctor at 21/21 and a 4.1 MB iOS bundle. Then, on my iPhone in Expo Go, importing several photos crashed. Once that was fixed I used it, and on Oct 16 my feedback became a spec for the cut to seven fields. On Oct 21 a harness run built that simplification, 39 features, and on Oct 23 a second run added accounts and sharing, 76 features, tested against a local stack only; nothing is deployed. The app still loads in Expo Go from my desktop; a TestFlight build comes later.',
       architectureDiagram: 'hit-list',
     },
     caseStudy: {
@@ -845,7 +845,7 @@ async function findOrCreateContact(ghlContact, jobtread) {
         verify:
           'Every feature and fix started as a failing test, and from M3 on the database code ran against real SQLite, not mocks. Every milestone got an independent review, and every one that touched a screen ended with a table of what the screen would show, row by row. Then I used it on my iPhone, which found what 374 tests could not.',
         simplify:
-          'After using it, I wrote a spec that cuts a 20+ field form in five sections to seven fields: name, location, photos, feature types, skate stopped, natural speed and notes. In it, stars become a five-step speed scale, gear and drafts go, and the old details are archived, not deleted. This is specified, not yet built.',
+          'After using it, I wrote a spec that cuts a 20+ field form in five sections to seven fields: name, location, photos, feature types, skate stopped, natural speed and notes. In it, stars become a five-step speed scale, gear and drafts go, and the old details are archived, not deleted. A harness run built it from that spec on Oct 21, 39 features; a second run added accounts and sharing on Oct 23.',
       },
       decisions: [
         {
@@ -888,7 +888,7 @@ async function findOrCreateContact(ghlContact, jobtread) {
           chose: 'a labelled five-step scale (None · Little · Some · Enough · Too much)',
           over: 'a row of five stars',
           because: 'stars read as "how good", and five identical stars say nothing about what is being measured.',
-          cost: 'Specified, not yet built. Old star ratings move down one step to fit the 0–4 scale.',
+          cost: 'Built Oct 21. Old star ratings moved down one step to fit the 0–4 scale.',
         },
         {
           id: 'D22',
@@ -897,7 +897,7 @@ async function findOrCreateContact(ghlContact, jobtread) {
           over: 'a "gear I have" filter',
           because:
             'filtering by what I own was the wrong way round, a spot that takes either of two setups makes any gear list ambiguous, and what gear really meant was "needs extra speed", which the speed scale already says.',
-          cost: 'Specified, not yet built. Old setup options are archived, not deleted.',
+          cost: 'Built Oct 21. Old setup options are archived, not deleted.',
         },
       ],
       iterations: [
@@ -935,7 +935,13 @@ async function findOrCreateContact(ghlContact, jobtread) {
           when: 'Oct 16',
           label: 'Simplification spec',
           what: 'After using it, my feedback became a spec: from 20+ fields to seven, a five-step speed scale instead of stars, no drafts and no gear, with the old details archived, not deleted.',
-          why: 'It is specified, not yet built: the next agent run builds it from that spec.',
+          why: 'The spec became the next harness run\'s brief.',
+        },
+        {
+          when: 'Oct 21–23',
+          label: 'Built by the harness',
+          what: 'Two overnight harness runs. The first built the simplification from the spec: 39 features, all passing, in 3.9 hours. The second added optional accounts, backup and sync, friends, hit lists and sharing: 76 features, tested against a local Supabase stack.',
+          why: 'Built and green in tests; the account features run only against the local stack, so nothing is deployed yet.',
         },
       ],
       lessons: [
