@@ -36,7 +36,7 @@ jest.mock('next/navigation', () => jest.requireActual<NavigationMock>('@/__tests
 const reply = (status: number, body: unknown) => ({ ok: status >= 200 && status < 300, status, json: async () => body });
 const OK = reply(200, { url: 'wss://concierge.test.invalid', token: 'test-token' });
 const realFetch = global.fetch;
-let fetchMock: jest.Mock;
+let fetchMock: jest.Mock<(url: string, init: RequestInit) => Promise<ReturnType<typeof reply>>>;
 
 beforeEach(() => {
   localStorage.clear();
@@ -535,7 +535,7 @@ describe('ConciergeProvider: the memory cache', () => {
     });
     expect(stale()).not.toBeNull();
     await act(() => pushText(room, 'concierge.memory', memoryJson));
-    expect(JSON.parse(fetchMock.mock.calls[0][1].body).visitor_id).toBe(ID);
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body as string).visitor_id).toBe(ID);
     expect(stale()).toBeNull();
     expect(within(memoryTab()).queryByText(asOf())).toBeNull();
     const stored = JSON.parse(localStorage.getItem(memoryCacheKey(ID)) ?? 'null');
@@ -601,7 +601,7 @@ describe('ConciergeProvider: the memory cache', () => {
     const handler = add.mock.calls.find(([type]) => type === 'storage')?.[1];
     expect(handler).toBeDefined();
     unmount();
-    expect(remove).toHaveBeenCalledWith('storage', handler);
+    expect(remove).toHaveBeenCalledWith('storage', handler!);
   });
 
   it('Forget me clears the cache, "Forgotten" replaces the view, and the final empty body is not kept', async () => {
