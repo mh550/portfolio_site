@@ -110,6 +110,14 @@ describe('agent-harness traceability', () => {
     for (const n of runs) expect(BRIEF).toMatch(new RegExp(`(?<![\\d.,])${n.replace('.', '\\.')}(?![\\d])`));
   });
 
+  it('the outcome carries the since-October sums and keeps the Oct 17 strip (N4, Michael 2026-12-01; AH ledger/runs.jsonl)', () => {
+    const outcome = project.detail.outcome;
+    expect(outcome).toMatch(/Oct 21 and Nov 11.*29 more times across 7 projects.*520 of 521 features passing/);
+    expect(outcome).not.toMatch(/is a v3 run too/);
+    expect(project.metrics!.map((m) => m.value)).toEqual(['55', '52', '+374', '≈ $2.53']);
+    for (const n of new Set(outcome.match(/\d[\d,.]*\d|\d/g) ?? [])) expect(BRIEF).toContain(n);
+  });
+
   it('every decision id appears in the evidence brief', () => {
     for (const { id } of cs!.decisions) expect(BRIEF).toMatch(new RegExp(`${id}(?!\\d)`));
   });

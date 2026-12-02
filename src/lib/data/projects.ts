@@ -144,7 +144,7 @@ export const projects: Project[] = [
       challenges:
         'Usage limits, the permission classifier and thin verification each broke something before they became rules.',
       outcome:
-        'On Oct 17 the harness ran two projects, starting overnight on v2 and finishing on v3 that day: 71 features planned, 55 passing, 52 verified and merged through 12 PRs, and 374 tests added (1,242 → 1,616). It cost $139.34 in total, about $2.53 per passing feature, across 127 sessions and 13.9 hours of run time. The update to this site is a v3 run too: its pull requests are linked below.',
+        'On Oct 17 the harness ran two projects, starting overnight on v2 and finishing on v3 that day: 71 features planned, 55 passing, 52 verified and merged through 12 PRs, and 374 tests added (1,242 → 1,616). It cost $139.34 in total, about $2.53 per passing feature, across 127 sessions and 13.9 hours of run time. Between Oct 21 and Nov 11 it ran 29 more times across 7 projects, 520 of 521 features passing, building its own later versions along the way. The updates to this site are harness runs too: their pull requests are linked below.',
       codeSnippets: [
         {
           title: 'lib/record.sh · the merge gate: only the verified tree lands on main',
